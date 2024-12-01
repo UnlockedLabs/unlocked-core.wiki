@@ -7,7 +7,7 @@ The following information must be provided to configure UnlockEd within Brightsp
 
 * **Application Name:** UnlockEd
 * **Redirect URI:** https://staging.unlockedlabs.xyz/api/provider-platforms/callback
-* ****Description:**** <AddDescriptionHere>
+* ****Description:**** DescriptionGoesHere
 * **Scope:**  
   accommodations:profile:read  
   attributes:schemas:read  
