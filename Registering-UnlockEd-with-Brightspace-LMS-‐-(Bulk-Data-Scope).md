@@ -5,6 +5,7 @@
 ## Configuration Details for the Brightspace IT Administrator
 The following information must be provided to configure UnlockEd within Brightspace:
 
+### https://unlocked.brightspacedemo.com/
 * **Application Name:** UnlockEd
 * **Redirect URI:** https://staging.unlockedlabs.xyz/api/provider-platforms/callback
 * ****Description:**** DescriptionGoesHere
