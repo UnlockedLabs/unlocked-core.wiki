@@ -38,7 +38,7 @@ To register UnlockEd in Brightspace, follow these steps:
 ### Post-Registration Requirements
 Once UnlockEd is registered within Brightspace, UnlockEd developers will need the following values that were generated during the Brightspace registration process:
 
-**Client ID:**
-**Client Secret:**
+* **Client ID:**
+* **Client Secret:**
 
 Ensure these values are securely shared with the UnlockEd development team.
