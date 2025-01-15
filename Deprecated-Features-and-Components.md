@@ -10,7 +10,6 @@ This page provides a simple record of why components or features were retired, t
 ## [Feature/Component Name]
 - **Purpose:** [Brief description of what the feature/component was used for.]
 - **Date Removed:** [Month Day, Year]
-- **Reason for Removal:** [Why was this feature deprecated? E.g., replaced by another feature, no longer needed, obsolete technology, etc.]
 - **Related Commit/PR:** [Link to relevant Git commit or pull request.]
 - **Future Considerations:** [If applicable, outline when or how this feature might be reused, or any blockers for reintroduction.]
 ```
