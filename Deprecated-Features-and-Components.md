@@ -18,35 +18,37 @@ This page provides a simple record of why components or features were retired, t
 ### User Activity Page
 - **Purpose:** Displays all user activity in table form including user, browser, URL, and time
 - **Removed:** January 15, 2025
-- **Reason:** User activity page no longer available on UnlockEd- might need at a later point for security page.
-- **Git Reference:** 
+- **Git Reference:**
+- **Future Considerations:** User activity page no longer available on UnlockEd- might need at a later point for security page. 
 
 ### User Activity Map Component
 - **Purpose:** Github contribution graph type component that displays user activity for past year
 - **Removed:** January 15, 2025
-- **Reason:** Graph is no longer included in UnlockEd
 - **Git Reference:** 
+- **Future Considerations:** Graph is no longer included in UnlockEd
 
 ### Top Programs Pie Chart Component
 - **Purpose:** Pie chart of top 5 programs with most user activity in that facility
 - **Removed:** January 15, 2025
-- **Reason:** Admin dashboard page no longer requires this graph.
 - **Git Reference:** 
+- **Future Considerations:** Admin dashboard page no longer requires this graph.
 
 ### Month Activity Chart Component
 - **Purpose:** Displays line graph for all user activity across the facility for past 30 days
 - **Removed:** January 15, 2025
-- **Reason:** Admin dashboard page no longer requires this graph.
 - **Git Reference:** 
+- **Future Considerations:** Admin dashboard page no longer requires this graph.
+
 
 ### Milestones Bar Chart Component
 - **Purpose:** Displays top 8 programs with most milestones in that facility
 - **Removed:** January 15, 2025
-- **Reason:** Admin dashboard page no longer requires this graph.
 - **Git Reference:** 
+- **Future Considerations:** Admin dashboard page no longer requires this graph.
+
 
 ### Calendar Component
 - **Purpose:** Displays past month calendar to display program sections and times
 - **Removed:** January 15, 2025
-- **Reason:** Was only implemented for a demo, no longer needed.
 - **Git Reference:** 
+- **Future Considerations:** Was only implemented for a demo, no longer needed.
