@@ -63,7 +63,7 @@ S3_BUCKET_NAME | S3 bucket used for storing video assets | unlockedv2
 AWS_REGION | AWS region for the S3 bucket | us-west-2
 IMG_FILEPATH | Path where thumbnails/images are stored | /imgs
 BRIGHTSPACE_TEMP_DIR | Temporary directory for Brightspace exports | /videos
-
+YOUTUBE_API_KEY | Google cloud API key for accessing the youtube API (Optional) | <API_KEY>
 <br />
 
 <h3 data-start="3359" data-end="3389"><strong data-start="3363" data-end="3389">6. Email Configuration</strong></h3>
