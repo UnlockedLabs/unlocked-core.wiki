@@ -2,6 +2,7 @@ This page serves as a reference for the reusable components in the codebase. Eac
 
 ## Table of Contents
 - [ClampedText](#clampedtext)
+- [MultiSelectInput](#multiselectinput)
 
 ## ClampedText
 
@@ -30,3 +31,46 @@ This example demonstrates how to use `ClampedText` to truncate a long title to 3
     The Unexpected Journey of Implementing Tailwind CSS Utilities Like Line Clamping in Web Development to Create Dynamic, Responsive, and Elegant User Interfaces
 </ClampedText>
 ```
+
+## MultiSelectInput
+
+The `MultiSelectInput` is a reusable form dropdown component built on top of `react-select`. It supports both single and multi-selection modes in case both modes need to be used on the same page. It allows use with enum values, strings, or preformatted label/value pairs (specifically for facility drop-downs).
+
+### Purpose
+- **Reusable Form Input**: Centralizes select input logic, styling, and validation.
+- **Supports Select All & Custom Handling**: Optional hook to override selection behavior.
+- **Flexible Options**: Accepts raw `{ value, label }` objects.
+
+### MultiSelectInput Properties
+
+| **Property Name**      | **Type**                                 | **Default**   | **Description**                                                                                      |
+|------------------------|------------------------------------------|---------------|------------------------------------------------------------------------------------------------------|
+| `name`                 | `string`                                 | `N/A`         | Name of the form field. Required for `react-hook-form`.                                              |
+| `label`                | `string`                                 | `N/A`         | Label displayed above the select box.                                                                |
+| `control`              | `Control<any>`                           | `N/A`         | The control object from `useForm()` for `react-hook-form`.                                           |
+| `optionList`           | `T[]`                                    | `[]`          | The source list of options — `{ value, label }` objects.                        |
+| `required`             | `boolean`                                | `false`       | Whether this field is required. Adds a default error message.                                        |
+| `rules`                | `object`                                 | `{}`          | Additional `react-hook-form` validation rules.                                                       |
+| `placeholder`          | `string`                                 | `'Select…'`   | Placeholder text for the input.                                                                      |
+| `isMulti`              | `boolean`                                | `false`       | Enables multi-select behavior when `true`.                                                           |
+| `formatter`            | `(item: T) => string`                    | auto formatter | Optional formatter for converting enum/values to display labels.                                     |
+| `errors`               | `FieldErrors<any>`                       | `undefined`   | The error object from `formState.errors`. Used to display validation messages.                        |
+| `preformattedOptions`  | `boolean`                                | `false`       | Indicates if `optionList` is already in `{ value, label }` format.                                   |
+| `onChangeOverride`     | `(selected, allOptions) => any[]`        | `undefined`   | Optional override logic to modify the selected values before form update. E.g., for Select All logic. |
+
+---
+
+### Example Usage
+
+#### Basic MultiSelect for Enum
+
+```tsx
+<SelectInput
+  name="program_type"
+  label="Program Type"
+  control={control}
+  optionList={Object.values(ProgramType)}
+  isMulti
+  required
+  errors={errors}
+/>
