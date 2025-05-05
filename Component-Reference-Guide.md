@@ -3,6 +3,7 @@ This page serves as a reference for the reusable components in the codebase. Eac
 ## Table of Contents
 - [ClampedText](#clampedtext)
 - [MultiSelectInput](#multiselectinput)
+- [AddButton](#addbutton)
 
 ## ClampedText
 
@@ -64,7 +65,7 @@ The `MultiSelectInput` is a reusable form dropdown component built on top of `re
 
 #### Basic MultiSelect for Enum
 
-```tsx
+```
 <SelectInput
   name="program_type"
   label="Program Type"
@@ -74,3 +75,30 @@ The `MultiSelectInput` is a reusable form dropdown component built on top of `re
   required
   errors={errors}
 />
+```
+
+## AddButton
+
+The `AddButton` is a standard action button that is being used throughout the project for consistency. It includes an icon, a label, an onClick event handler, and an optional disable flag.
+
+### Purpose
+- **Add**: Provides consistency for all "Add" actions across the app.
+
+### AddButton Properties
+
+| **Property Name** | **Type**        | **Default** | **Description**                                                       |
+|------------------|-----------------|-------------|-----------------------------------------------------------------------|
+| `label`          | `string`        | `'Add'`     | The button's text label.                                              |
+| `onClick`        | `() => void`    | `required`  | Click handler triggered when the button is pressed.                   |
+| `disabled`       | `boolean`       | `false`     | If `true`, disables the button.                                       |
+
+---
+
+### Example Usage
+
+```
+<AddButton
+  label="Add Program"
+  onClick={() => navigate('/unlocked')}
+/>
+```
