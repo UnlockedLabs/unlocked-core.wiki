@@ -293,7 +293,8 @@ Create **4 subnets** (2 private, 2 public).
 13. Select the one created in Section 7 above (`unlockedv2_<statename>_deployment`)
 14. Configure storage: **50 GiB gp3**
 15. From Advanced Details, IAM instance profile: select `ec2_ssm_profile`
-16. Upload file. Create a new file named `setup.sh` and paste this content:
+16. Metadata response hop limit: 3
+17. Upload file. Create a new file named `setup.sh` and paste this content:
 
     ```bash
     #!/bin/bash
@@ -334,8 +335,8 @@ Create **4 subnets** (2 private, 2 public).
     sudo systemctl enable mounts
     ```
 
-17. Click **Launch instance**
-18. From your local machine, configure `HttpPutResponseHopLimit` to 3. You must have AWS CLI set up:
+18. Click **Launch instance**
+19. From your local machine, configure `HttpPutResponseHopLimit` to 3. You must have AWS CLI set up:
 
     ```sh
     aws ec2 modify-instance-metadata-options \
@@ -344,7 +345,7 @@ Create **4 subnets** (2 private, 2 public).
         --http-endpoint enabled
     ```
 
-19. Connect to the instance and do the following:
+20. Connect to the instance and do the following:
 
     ```sh
     cd /
