@@ -93,7 +93,7 @@ Create **4 subnets** (2 private, 2 public).
 ### PUBLIC Route Tables
 
 1. Click 'Create route tables'
-2.Name: `unlockedv2_<statename>-rtb-public`
+2. Name: `unlockedv2_<statename>-rtb-public`
 3. VPC: select VPC created above
 4. Click **Create route table**
 5. Select **Routes** tab of the route table just created
