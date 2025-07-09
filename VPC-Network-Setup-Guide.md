@@ -336,24 +336,10 @@ Create **4 subnets** (2 private, 2 public).
     ```
 
 18. Click **Launch instance**
-19. From your local machine, configure `HttpPutResponseHopLimit` to 3. You must have AWS CLI set up:
+19. Connect to the instance and do the following:
 
     ```sh
-    aws ec2 modify-instance-metadata-options \
-        --instance-id <need_instance_id_here> \
-        --http-put-response-hop-limit 3 \
-        --http-endpoint enabled
-    ```
-
-20. Connect to the instance and do the following:
-
-    ```sh
-    cd /
-    mkdir s3
     sudo su
-    chmod u+x /usr/bin/mounts3.sh
-    vim /usr/bin/mounts3.sh
-    # (Edit/paste the correct script, save and exit)
     systemctl restart mounts3
     systemctl status mounts3
     ls s3 # You should see folders/files
