@@ -276,7 +276,7 @@ Create **4 subnets** (2 private, 2 public).
 
 1. From EC2 select **Instances**
 2. Click **Launch instances**
-3. Name: `production_<statename>_node`
+3. Name: `production_unlockedv2_<statename>_node`
 4. Application and OS images: **Debian**
 5. Architecture: **64-bit (x86)**
 6. Instance Type: **t3.large**
