@@ -198,7 +198,7 @@ Create **4 subnets** (2 private, 2 public).
 
 ### Modify Listeners and Rules
 
-1. From **Listeners and rules** tab, click **1 rules** link
+1. From the Load Balancer you just created **Listeners and rules** tab, click **1 rule** link
 2. Place check in the checkbox of the Default rule, click **Action > Edit rule**
 3. Default action - Routing action: **Redirect to URL**
     - Protocol: **HTTPS**
