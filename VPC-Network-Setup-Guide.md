@@ -92,10 +92,11 @@ Create **4 subnets** (2 private, 2 public).
 
 ### PUBLIC Route Tables
 
-1. Name: `unlockedv2_<statename>-rtb-public`
-2. VPC: select VPC created above
-3. Click **Create route table**
-4. Select **Routes** tab of the route table just created
+1. Click 'Create route tables'
+2.Name: `unlockedv2_<statename>-rtb-public`
+3. VPC: select VPC created above
+4. Click **Create route table**
+5. Select **Routes** tab of the route table just created
     - Click **Edit routes**
     - Add route:
         - Destination: `0.0.0.0/0`
@@ -104,7 +105,7 @@ Create **4 subnets** (2 private, 2 public).
         - Destination: `0.0.0.0/16`
         - Target: Internet Gateway - `igw-<created>`
     - Click **Save changes**
-5. Select **Subnet associations** tab
+6. Select **Subnet associations** tab
     - Click **Edit subnet associations**
     - Select both public subnets
     - Click **Save associations**
