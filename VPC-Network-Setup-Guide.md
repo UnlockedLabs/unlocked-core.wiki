@@ -21,7 +21,7 @@ This document provides a step-by-step reference for building the Unlocked VPC ne
 
 ## 1. Create VPC
 
-1. Resources to create: **VPC Only**
+1. Click 'Create VPC'
 2. Name tag: `unlockedv2_<statename>-vpc`
 3. IPv4 CIDR block: **IPv4 CIDR manual input**
 4. IPv4 CIDR: `10.0.0.0/16`
