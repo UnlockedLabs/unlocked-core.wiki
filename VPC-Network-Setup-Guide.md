@@ -14,8 +14,8 @@ This document provides a step-by-step reference for building the Unlocked VPC ne
 - [9. Create Instance](#9-create-instance)
 - [10. Create RDS (Database)](#10-create-rds-database)
 - [11. Verify Database Connection](#11-verify-database-connection)
-- [12. Add Listeners to Load Balancers](#13-add-listeners-to-load-balancers)
-- [13. Register Instance with Target Group](#14-register-instance-with-target-group)
+- [12. Add Listeners to Load Balancers](#12-add-listeners-to-load-balancers)
+- [13. Register Instance with Target Group](#13-register-instance-with-target-group)
 
 ---
 
@@ -427,7 +427,6 @@ Create **4 subnets** (2 private, 2 public).
 
 ## 12. Add Listeners to Load Balancers
 
-**Steps:**
 1. From EC2 select **Load Balancers** from side nav
 2. Select the load balancer created above and click its link name
 3. From **Listeners and rules** tab, click **Add listener**
