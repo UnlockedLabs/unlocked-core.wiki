@@ -409,7 +409,6 @@ Create **4 subnets** (2 private, 2 public).
 
 ## 11. Verify Database Connection
 
-**Steps:**
 1. Log on to the EC2 instance created above
 2. Run:
 
