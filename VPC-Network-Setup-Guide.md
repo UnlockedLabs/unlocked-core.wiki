@@ -451,6 +451,7 @@ Create **4 subnets** (2 private, 2 public).
 4. Click **Add condition**, select **Host header**
 5. Host header value: `www.<statename>.unlockedlabs.org`
 6. Routing action: **Redirect to URL**
+7. Check 'Custom host, path, query'
 7. Redirect to URL:
     - Protocol: **HTTPS**
     - Port: **443**
