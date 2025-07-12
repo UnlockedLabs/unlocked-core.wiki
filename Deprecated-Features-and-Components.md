@@ -52,3 +52,9 @@ This page provides a simple record of why components or features were retired, t
 - **Removed:** January 15, 2025
 - **Git Reference:** 
 - **Future Considerations:** Was only implemented for a demo, no longer needed.
+
+## Program Card Component
+- **Purpose:** Displays program information along with a toggle favorite feature
+- **Date Removed:** July 11, 2025
+- **Related Commit/PR:** [Commit](https://github.com/UnlockedLabs/UnlockEdv2/commit/b0c7e9a49d3b32733965f26866bae801f2abc4e0)
+- **Future Considerations:** 
