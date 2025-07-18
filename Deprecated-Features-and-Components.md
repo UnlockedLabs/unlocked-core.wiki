@@ -58,3 +58,16 @@ This page provides a simple record of why components or features were retired, t
 - **Date Removed:** July 11, 2025
 - **Related Commit/PR:** [Commit](https://github.com/UnlockedLabs/UnlockEdv2/commit/b0c7e9a49d3b32733965f26866bae801f2abc4e0)
 - **Future Considerations:** 
+
+## Weekly Schedule Table Component
+- **Purpose:** Displays weekly student schedule
+- **Date Removed:** July 18, 2025
+- **Related Commit/PR:** [Commit](https://github.com/UnlockedLabs/UnlockEdv2/pull/957/commits/5977d1d2389879837bebb97eade3c00fb0a8173f)
+- **Future Considerations:** 
+
+## Edit Event Form Component
+- **Purpose:** Used for editing an event
+- **Date Removed:** July 18, 2025
+- **Related Commit/PR:** [Commit](https://github.com/UnlockedLabs/UnlockEdv2/pull/957/commits/5977d1d2389879837bebb97eade3c00fb0a8173f)
+- **Future Considerations:** 
+
