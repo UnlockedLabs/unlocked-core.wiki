@@ -298,41 +298,44 @@ Create **4 subnets** (2 private, 2 public).
 
     ```bash
     #!/bin/bash
-    mkdir -p /tmp/ssm
-    cd /tmp/ssm
-    wget https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/debian_amd64/amazon-ssm-agent.deb
-    sudo dpkg -i amazon-ssm-agent.deb
-    sudo systemctl enable amazon-ssm-agent
-    curl -sfL https://get.k3s.io | sh - 
-    wget https://s3.amazonaws.com/mountpoint-s3-release/latest/x86_64/mount-s3.deb
-    sudo dpkg -i mount-s3.deb
-    cat <<EOF > /usr/bin/mounts3.sh
-    #!/bin/bash
-    IS_MOUNTED=$(ls /s3 | wc -l)
-    if [ $IS_MOUNTED -eq 0 ]; then
+mkdir s3
+mkdir -p /tmp/ssm
+cd /tmp/ssm
+wget https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/debian_amd64/amazon-ssm-agent.deb
+sudo dpkg -i amazon-ssm-agent.deb
+sudo systemctl enable amazon-ssm-agent
+curl -sfL https://get.k3s.io | sh - 
+wget https://s3.amazonaws.com/mountpoint-s3-release/latest/x86_64/mount-s3.deb
+sudo dpkg -i mount-s3.deb
+cat <<'EOF' > /usr/bin/mounts3.sh
+#!/bin/bash
+IS_MOUNTED=$(ls /s3 | wc -l)
+if [ $IS_MOUNTED -eq 0 ]; then
         mount-s3 unlockedv2 /s3
         echo 'Mounted S3 bucket'
         exit 0
-    fi
-    echo 'Bucket already mounted'
-    EOF
+fi
+echo 'Bucket already mounted'
+EOF
 
-    cat <<EOF > /etc/systemd/system/mounts3.service
-    [Unit]
-    Description=Mount S3 bucket for videos + thumbnails
-    Wants=network-online.target
-    After=network-online.target
+chmod u+x /usr/bin/mounts3.sh
 
-    [Install]
-    WantedBy=multi-user.target
+cat <<EOF > /etc/systemd/system/mounts3.service
+[Unit]
+Description=Mount S3 bucket for videos + thumbnails
+Wants=network-online.target
+After=network-online.target
 
-    [Service]
-    RemainAfterExit=yes
-    Type=oneshot
-    ExecStart=/usr/bin/mounts3.sh
-    EOF
+[Install]
+WantedBy=multi-user.target
 
-    sudo systemctl enable mounts
+[Service]
+RemainAfterExit=yes
+Type=oneshot
+ExecStart=/usr/bin/mounts3.sh
+EOF
+
+sudo systemctl enable mounts3
     ```
 
 18. Click **Launch instance**
