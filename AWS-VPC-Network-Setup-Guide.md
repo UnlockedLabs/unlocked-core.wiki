@@ -296,8 +296,8 @@ Create **4 subnets** (2 private, 2 public).
 16. Metadata response hop limit: 3
 17. Upload file. Create a new file named `setup.sh` and paste this content:
 
-    ```bash
-    #!/bin/bash
+```
+#!/bin/bash
 mkdir s3
 mkdir -p /tmp/ssm
 cd /tmp/ssm
@@ -336,7 +336,8 @@ ExecStart=/usr/bin/mounts3.sh
 EOF
 
 sudo systemctl enable mounts3
-    ```
+```
+
 
 18. Click **Launch instance**
 19. Connect to the instance and do the following:
