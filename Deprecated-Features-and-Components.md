@@ -71,3 +71,21 @@ This page provides a simple record of why components or features were retired, t
 - **Related Commit/PR:** [Commit](https://github.com/UnlockedLabs/UnlockEdv2/pull/957/commits/5977d1d2389879837bebb97eade3c00fb0a8173f)
 - **Future Considerations:** 
 
+## Daily Program History Tables
+- **Purpose:** Cached daily snapshots of program metrics. 
+- **Date Removed:** September, 08, 2025
+- **Related Commit/PR:** Commit: 2a3ddac2637fa0e8f6a14df1f7c0f46d2e2f27b6
+- **Future Considerations:** If we end up implementing UnlockEd in a very very large state, with a **ton** of users and facilities, batch processing may have to be what we go back to. 
+
+## Daily Program History CRON Job
+- **Purpose:** Automated daily batch processing for program metrics 
+- **Date Removed:** September, 08, 2025
+- **Related Commit/PR:** Commit: 2a3ddac2637fa0e8f6a14df1f7c0f46d2e2f27b6
+- **Future Considerations:** If we end up implementing UnlockEd in a very very large state, with a **ton** of users and facilities, batch processing may have to be what we go back to. 
+
+## Last Updated Timestamps in Program Stats 
+- **Purpose:** Displayed when program metrics were last calculated via the daily CRON job. 
+- **Date Removed:** September, 08, 2025
+- **Related Commit/PR:** Commit: e63fb33ba1e4738a3ad042ef22521260420a829e
+- **Future Considerations:** If batch processing has to be returned
+
