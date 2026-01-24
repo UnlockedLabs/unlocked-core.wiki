@@ -66,7 +66,7 @@ git push origin <branch_name> --force
 ```
 ---
 
-## Step 4: Build and Push Images to ECR (run commands within the UnlockEdv2 folder)
+## Step 4: Build and Push Images to ECR
 
 Login to docker ECR:
 
