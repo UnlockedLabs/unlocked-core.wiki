@@ -13,12 +13,13 @@ This page is a step-by-step guide for **standing up a new environment** as its o
 - [Step 1: Create the Deployment Chart](#step-1-create-the-deployment-chart)
 - [Step 2: Set Up Folders on the EC2 Node](#step-2-set-up-folders-on-the-ec2-node)
 - [Step 3: Copy the Database](#step-3-copy-the-database)
-- [Step 4: Create and Sync the S3 Bucket](#step-4-create-and-sync-the-s3-bucket)
+- [Step 4: Create, Sync, and Mount the S3 Bucket](#step-4-create-sync-and-mount-the-s3-bucket)
 - [Step 5: Configure the ECR Secret Refresh (crontab)](#step-5-configure-the-ecr-secret-refresh-crontab)
 - [Step 6: Reuse Shared Secrets](#step-6-reuse-shared-secrets)
-- [Step 7: Install with Helm](#step-7-install-with-helm)
-- [Step 8: Run the SQL Script](#step-8-run-the-sql-script)
-- [Step 9: Validation](#step-9-validation)
+- [Step 7: Create the Namespace](#step-7-create-the-namespace)
+- [Step 8: Install with Helm](#step-8-install-with-helm)
+- [Step 9: Run the SQL Script](#step-9-run-the-sql-script)
+- [Step 10: Validation](#step-10-validation)
 
 ---
 
@@ -35,11 +36,12 @@ This page is a step-by-step guide for **standing up a new environment** as its o
 1. Create the deployment chart/scripts, using an existing environment as reference.
 2. Set up the required folders on the EC2 node (see `values.yaml`).
 3. Copy the database from an existing environment.
-4. Create the S3 bucket and sync contents.
+4. Create the S3 bucket, sync contents, add the new mount to `mounts3.sh`, and restart the mount.
 5. Add the ECR secret refresh to crontab.
 6. Reuse the existing shared secrets.
-7. Install the chart with Helm into the new namespace.
-8. Run the environment's SQL script.
+7. Create the namespace for the new environment.
+8. Install the chart with Helm into the new namespace.
+9. Run the environment's SQL script.
 
 ---
 
@@ -67,19 +69,25 @@ sudo cp -a demo preview
 
 ---
 
-## Step 4: Create and Sync the S3 Bucket
+## Step 4: Create, Sync, and Mount the S3 Bucket
 
-Create the new bucket and sync the source environment's contents into it, then restart the mount:
+Create the new bucket and sync the source environment's contents into it:
 
 ```bash
 aws s3 sync s3://unlockedv2-preview s3://unlockedv2-trial
-sudo systemctl restart mounts3
 ```
 
-You can inspect the mount script if needed:
+Before restarting the mount, add the new folder to `/usr/bin/mounts3.sh` so it gets mounted. Inspect the current script and add an entry for the new environment, following the same pattern as the existing ones:
 
 ```bash
-cat /usr/bin/mounts3.sh
+cat /usr/bin/mounts3.sh        # review existing mount entries
+sudo vi /usr/bin/mounts3.sh    # add the entry for the new environment
+```
+
+With the new mount entry in place, restart the mount:
+
+```bash
+sudo systemctl restart mounts3
 ```
 
 ---
@@ -112,7 +120,17 @@ The new environment reuses the existing **`v2-secrets`** that are already presen
 
 ---
 
-## Step 7: Install with Helm
+## Step 7: Create the Namespace
+
+Create the namespace for the new environment before installing the chart:
+
+```bash
+kubectl create namespace trial
+```
+
+---
+
+## Step 8: Install with Helm
 
 From the directory containing `Chart.yaml` and `values.yaml`, install the chart into the new namespace:
 
@@ -122,13 +140,13 @@ helm install unlockedv2 . -n trial
 
 ---
 
-## Step 8: Run the SQL Script
+## Step 9: Run the SQL Script
 
 Run the environment's SQL script against the new database to finish initializing it (the `trial` script in this example).
 
 ---
 
-## Step 9: Validation
+## Step 10: Validation
 
 After the install completes, confirm the environment is healthy:
 
